@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | CashFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="glass-body">
+
+<div class="glass-background"></div>
+<div class="glass-container">
+  <div class="glass-card">
+    <div class="glass-content">
+      <form id="registerForm" class="glass-form" method="post" action="{{ url_for('register') }}">
+        <div class="glass-brand title-wrap" aria-label="ATM brand">
+          <div class="atm-badge" aria-hidden="true">
+            <span class="atm-mark">ATM</span>
+            <span class="atm-chip" aria-hidden="true"></span>
+          </div>
+          <div class="title-text">
+            <h2 class="glass-brand-title">ATM CashVision</h2>
+            <p class="glass-brand-subtitle">Smart ATM Cash Demand Prediction Using ML</p>
+          </div>
+        </div>
+
+        <h1 class="glass-title">Sign Up</h1>
+        <p class="glass-subtitle">Register to get started</p>
+
+        <div class="glass-input-group">
+          <svg class="glass-input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="regName" name="name" placeholder="Full Name" required class="glass-input">
+        </div>
+
+        <div class="glass-input-group">
+          <svg class="glass-input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="m5 7 7 5 7-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input type="email" id="regEmail" name="email" placeholder="Email" required class="glass-input">
+        </div>
+
+        <div class="glass-input-group">
+          <svg class="glass-input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8 10V8a4 4 0 1 1 8 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input type="password" id="regPassword" name="password" placeholder="Password" required class="glass-input">
+        </div>
+
+        <div class="glass-input-group">
+          <svg class="glass-input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8 10V8a4 4 0 1 1 8 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input type="password" id="regConfirm" name="confirm" placeholder="Confirm Password" required class="glass-input">
+        </div>
+
+        <button class="glass-btn" type="submit">Sign Up</button>
+
+        <p class="glass-footer">
+          Already have an account?
+          <a href="{{ url_for('login') }}" class="glass-link-primary">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

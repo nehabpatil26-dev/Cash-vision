@@ -1,0 +1,8 @@
+# Project dependencies
+flask
+pandas
+numpy
+scikit-learn
+joblib
+flask-cors
+

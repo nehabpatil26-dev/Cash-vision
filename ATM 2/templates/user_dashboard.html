@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User ATM Dashboard</title>
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- REQUIRED map height -->
+    <style>
+        #map {
+            height: 340px;
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="user-wrap">
+
+    <header class="user-hero">
+        <div class="title-wrap">
+            <div class="atm-badge" aria-label="ATM logo">
+                <span class="atm-mark">ATM</span>
+                <span class="atm-chip" aria-hidden="true"></span>
+            </div>
+            <div class="title-text">
+                <h1>ATM CashVision</h1>
+                <p class="subtitle">Smart ATM Cash Demand Prediction Using ML</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="user-search">
+        <input type="text" id="searchATM" placeholder="🔍 Search ATM or Location">
+        <button class="btn ghost search-logout" onclick="location.href='/logout'">Logout</button>
+    </div>
+
+    <section class="user-cards">
+        <div class="pill-card pill-blue">
+            <div class="pill-icon">📍</div>
+            <div class="pill-meta">
+                <p class="pill-label">Nearest ATM</p>
+                <p class="pill-value"><span id="nearestATMName">---</span> <span class="muted" id="nearestATMDistance">--</span></p>
+            </div>
+        </div>
+
+        <div class="pill-card pill-green">
+            <div class="pill-icon">💰</div>
+            <div class="pill-meta">
+                <p class="pill-label">Cash Status</p>
+                <p class="pill-value" id="cashStatus">---</p>
+            </div>
+        </div>
+
+        <div class="pill-card pill-amber">
+            <div class="pill-icon">⏰</div>
+            <div class="pill-meta">
+                <p class="pill-label">Best Time</p>
+                <p class="pill-value">10 AM – 12 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-grid">
+        <div class="map-panel">
+            <div class="panel-head">
+                <div class="panel-title">ATM Locations with Refill Alerts</div>
+                <div class="panel-sub">Live ATM markers aligned with admin dashboard</div>
+            </div>
+            <div class="map-box">
+                <div id="map" class="map-frame"></div>
+                <div class="map-legend admin-like">
+                    <span class="legend urgent">Refill Urgent (ALERT)</span>
+                    <span class="legend warn">Refill Required (Low)</span>
+                    <span class="legend normal">Safe (OK)</span>
+                    <span class="legend info">You</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="side-panel">
+            <div class="panel-head">
+                <div class="panel-title">ATM Map View</div>
+                <div class="panel-sub">Sorted by distance</div>
+            </div>
+            <div id="atmListSummary" class="atm-list"></div>
+            <div class="notice">ATM demand often increases after 6 PM</div>
+        </aside>
+    </section>
+    
+
+<!-- Leaflet JS (MUST be before main.js) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- User Dashboard JS -->
+<script src="{{ url_for('static', filename='user_dashboard.js') }}"></script>
+
+</body>
+</html>
